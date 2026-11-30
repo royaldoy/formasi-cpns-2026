@@ -1,0 +1,6 @@
+# Abaikan skrip scraper/ekstraktor lokal dan JSON per-instansi (yang dipakai situs hanya all_formasi_cpns_2026.json & data.js)
+*.py
+__pycache__/
+.DS_Store
+*.json
+!all_formasi_cpns_2026.json

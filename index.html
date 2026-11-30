@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direktori Formasi CPNS 2026: 10 Instansi Resmi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header id="site-header" class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <path d="M8 7h8" />
+            <path d="M8 11h6" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <h1>Direktori Formasi CPNS 2026</h1>
+          <p class="brand-sub">Pencarian lowongan lintas 10 instansi dengan rujukan PDF resmi</p>
+        </div>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Ekspor data hasil filter">
+        <button id="btn-export-csv" class="btn btn-outline" type="button">Unduh CSV</button>
+        <button id="btn-export-json" class="btn btn-primary" type="button">Unduh JSON</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <!-- Live Metrics Ledger (flat surface separated by hairline rules, zero card-in-card cages) -->
+    <section class="ledger-strip" aria-label="Ringkasan hasil filter">
+      <div class="ledger-cell">
+        <span class="ledger-label">Entri cocok</span>
+        <strong id="kpi-entri" class="ledger-value">0</strong>
+        <span id="kpi-entri-sub" class="ledger-sub">dari 0 total entri</span>
+      </div>
+      <div class="ledger-cell ledger-cell-accent">
+        <span class="ledger-label">Kuota tersedia</span>
+        <strong id="kpi-kuota" class="ledger-value">0</strong>
+        <span id="kpi-kuota-sub" class="ledger-sub">kursi formasi</span>
+      </div>
+      <div class="ledger-cell">
+        <span class="ledger-label">Instansi tercakup</span>
+        <strong id="kpi-instansi" class="ledger-value">0</strong>
+        <span id="kpi-instansi-sub" class="ledger-sub">dari 10 instansi</span>
+      </div>
+      <div class="ledger-cell ledger-cell-wide">
+        <span class="ledger-label">Alokasi kebutuhan terfilter</span>
+        <div id="kpi-jenis-summary" class="ledger-breakdown"></div>
+      </div>
+    </section>
+
+    <!-- Connected Instansi Segmented Rail -->
+    <section class="instansi-section" aria-label="Pilih instansi">
+      <div class="section-head">
+        <h2>Instansi</h2>
+        <span id="instansi-active-hint" class="section-meta">Menampilkan semua instansi</span>
+      </div>
+      <div id="instansi-rail" class="instansi-rail" role="radiogroup" aria-label="Filter instansi"></div>
+    </section>
+
+    <!-- Search & Filter Workbench -->
+    <section class="filter-workbench" aria-label="Pencarian dan filter lowongan">
+      <div class="filter-top-row">
+        <div class="field field-search">
+          <label for="filter-search">Cari jabatan, jurusan, penempatan, atau uraian tugas</label>
+          <div class="input-wrap">
+            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="filter-search"
+              type="search"
+              placeholder="Contoh: auditor akuntansi, dokter spesialis, pranata komputer..."
+              autocomplete="off"
+            />
+            <button id="clear-search" class="input-clear is-hidden" type="button" aria-label="Hapus kata kunci">&times;</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="filter-instansi">Instansi</label>
+          <select id="filter-instansi">
+            <option value="">Semua instansi</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-strata">Jenjang pendidikan</label>
+          <select id="filter-strata">
+            <option value="">Semua jenjang</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-jenis">Jenis alokasi</label>
+          <select id="filter-jenis">
+            <option value="">Semua alokasi</option>
+            <option value="umum">Umum</option>
+            <option value="cum_laude">Lulusan Terbaik (Cum Laude)</option>
+            <option value="disabilitas">Penyandang Disabilitas</option>
+            <option value="putra_putri_papua">Putra/Putri Papua</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-mid-row">
+        <div class="field">
+          <label for="filter-jurusan">Program studi / jurusan</label>
+          <input
+            id="filter-jurusan"
+            type="search"
+            list="jurusan-datalist"
+            placeholder="Ketik atau pilih prodi (mis. S-1 Hukum)..."
+            autocomplete="off"
+          />
+          <datalist id="jurusan-datalist"></datalist>
+        </div>
+
+        <div class="field">
+          <label for="filter-lokasi">Unit kerja / lokasi</label>
+          <input
+            id="filter-lokasi"
+            type="search"
+            list="lokasi-datalist"
+            placeholder="Ketik penempatan (mis. Regional Jawa, DJP)..."
+            autocomplete="off"
+          />
+          <datalist id="lokasi-datalist"></datalist>
+        </div>
+
+        <div class="field">
+          <label for="filter-min-kuota">Minimal kuota</label>
+          <select id="filter-min-kuota">
+            <option value="0">Semua kuota</option>
+            <option value="5">Minimal 5 formasi</option>
+            <option value="10">Minimal 10 formasi</option>
+            <option value="25">Minimal 25 formasi</option>
+            <option value="50">Minimal 50 formasi</option>
+            <option value="100">Minimal 100 formasi</option>
+            <option value="500">Minimal 500 formasi</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="filter-min-gaji">Gaji minimal</label>
+          <select id="filter-min-gaji">
+            <option value="0">Semua rentang gaji</option>
+            <option value="2000000">Minimal Rp 2.000.000</option>
+            <option value="5000000">Minimal Rp 5.000.000</option>
+            <option value="7000000">Minimal Rp 7.000.000</option>
+            <option value="8000000">Minimal Rp 8.000.000</option>
+            <option value="9000000">Minimal Rp 9.000.000</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-bottom-row">
+        <div class="check-group" role="group" aria-label="Filter kelengkapan data">
+          <label class="checkbox-label">
+            <input id="filter-has-gaji" type="checkbox" />
+            <span>Mencantumkan gaji</span>
+          </label>
+          <label class="checkbox-label">
+            <input id="filter-has-desc" type="checkbox" />
+            <span>Memiliki deskripsi tugas</span>
+          </label>
+          <label class="checkbox-label">
+            <input id="filter-has-qual" type="checkbox" />
+            <span>Mencantumkan daftar prodi</span>
+          </label>
+        </div>
+
+        <div class="filter-reset-area">
+          <span id="active-filter-count" class="filter-count-text is-hidden">0 filter aktif</span>
+          <button id="btn-reset-filters" class="btn btn-ghost" type="button">Reset semua filter</button>
+        </div>
+      </div>
+
+      <div id="active-filter-pills" class="active-filter-pills is-hidden"></div>
+    </section>
+
+    <!-- Data Table Section -->
+    <section class="table-section" aria-label="Daftar formasi">
+      <div class="table-toolbar">
+        <div class="toolbar-left">
+          <label class="inline-control">
+            <span>Tampilkan</span>
+            <select id="page-size">
+              <option value="10">10</option>
+              <option value="25" selected>25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="all">Semua</option>
+            </select>
+            <span>baris</span>
+          </label>
+          <span id="table-status" class="table-status">Memuat data...</span>
+        </div>
+
+        <div class="toolbar-right">
+          <label class="inline-control">
+            <span>Urutkan</span>
+            <select id="sort-select">
+              <option value="kuota-desc">Kuota terbanyak</option>
+              <option value="kuota-asc">Kuota tersedikit</option>
+              <option value="nama-asc">Nama jabatan (A ke Z)</option>
+              <option value="nama-desc">Nama jabatan (Z ke A)</option>
+              <option value="instansi-asc">Instansi (A ke Z)</option>
+              <option value="gaji-desc">Gaji tertinggi</option>
+              <option value="no-asc">Urutan asli</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="formasi-table">
+          <thead>
+            <tr>
+              <th data-sort="no" class="sortable col-no">No <span class="sort-ind"></span></th>
+              <th data-sort="instansi" class="sortable col-instansi">Instansi <span class="sort-ind"></span></th>
+              <th data-sort="nama" class="sortable col-jabatan">Jabatan dan kode <span class="sort-ind"></span></th>
+              <th data-sort="strata" class="sortable col-strata">Jenjang <span class="sort-ind"></span></th>
+              <th class="col-kual">Kualifikasi pendidikan</th>
+              <th data-sort="lokasi" class="sortable col-lokasi">Penempatan <span class="sort-ind"></span></th>
+              <th data-sort="kuota" class="sortable col-kuota">Kuota dan alokasi <span class="sort-ind"></span></th>
+              <th data-sort="gaji" class="sortable col-gaji">Rentang gaji <span class="sort-ind"></span></th>
+              <th class="col-aksi">PDF &amp; detail</th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+
+      <div id="empty-state" class="empty-state is-hidden">
+        <h3>Tidak ada lowongan yang cocok</h3>
+        <p>Ubah kata kunci pencarian atau longgarkan kombinasi filter yang aktif.</p>
+        <button id="btn-empty-reset" class="btn btn-primary" type="button">Reset semua filter</button>
+      </div>
+
+      <div class="pagination-bar">
+        <div id="pagination-info" class="pagination-info"></div>
+        <div id="pagination-controls" class="pagination-controls"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Smooth Slide/Scale Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-header-main">
+          <div id="modal-instansi-line" class="modal-instansi-line"></div>
+          <h2 id="modal-title">Detail formasi</h2>
+        </div>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Tutup detail">&times;</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
